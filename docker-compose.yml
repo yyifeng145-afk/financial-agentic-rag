@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  # ── FastAPI 后端 ──
+  api:
+    build: .
+    container_name: financial-rag-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    env_file:
+      - .env
+    command: uvicorn server.app:app --host 0.0.0.0 --port 8000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/api/status')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Streamlit 前端 ──
+  ui:
+    build: .
+    container_name: financial-rag-ui
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - API_BASE=http://api:8000
+    command: streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

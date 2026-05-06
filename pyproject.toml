@@ -1,0 +1,39 @@
+[project]
+name = "financial-agentic-rag"
+version = "1.0.0"
+description = "金融研报与市场异动多智能体分析系统 (Agentic RAG)"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.1.0",
+    "openai>=1.0.0",
+    "chromadb>=0.5.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "streamlit>=1.40.0",
+    "akshare>=1.14.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "PyMuPDF>=1.24.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agents*", "workflow*", "server*", "ui*"]
+exclude = ["data*", "uploads*", "tests*", "scripts*", "docs*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
